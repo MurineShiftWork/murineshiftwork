@@ -1,5 +1,3 @@
-
-
 def softcode_handler(task_object=None, code=None):
     if code == 0:
         pass  # some init tasks
