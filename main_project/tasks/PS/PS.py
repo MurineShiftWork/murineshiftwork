@@ -5,8 +5,8 @@ import matplotlib.pyplot as plt
 from pybpodapi.protocol import Bpod, StateMachine
 
 from task_objects import TaskControl, TaskData, OnlinePlotting
-from pybpod_lbr.misc import softcode_handler
-from pybpod_lbr.external.PulsePal3 import PulsePalObject
+from pybpod_tools.misc import softcode_handler
+from pybpod_tools.external.PulsePal3 import PulsePalObject
 import random
 
 # FIXME: connect pulsepul if required -> include pulsepal for python3 file in package. take from TrackNZap
