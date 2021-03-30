@@ -1,11 +1,11 @@
 {
-    "__CREATED-ON__": "2021-03-24 17:57:18.039805",
+    "__CREATED-ON__": "2021-03-30 17:11:46.795948",
     "__DEF-TEXT__": "This file contains information about a PyBpod protocol.",
     "__DEF-URL__": "http://pybpod.readthedocs.org",
     "__SOFTWARE__": "PyBpod GUI API v1.8.2",
-    "__UPDATED-ON__": "2021-03-24 17:57:18.039805",
-    "__UUID4__": "47faf21b-b920-461b-9f41-5ad05c636f0d",
+    "__UPDATED-ON__": "2021-03-30 17:11:46.795948",
+    "__UUID4__": "9f980c0c-09d8-4439-971f-7650f40ef80a",
     "commands": [],
     "name": "probabilistic_switching",
-    "trigger-softcodes": true
+    "trigger-softcodes": false
 }
