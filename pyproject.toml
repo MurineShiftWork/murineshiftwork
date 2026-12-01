@@ -12,7 +12,7 @@ classifiers = [
     "License :: Free for non-commercial use",
 ]
 authors = [
-    { name = "Lars B. Rollik", email = "lars@rollik.me" },
+    { name = "Lars B. Rollik", email = "code@rollik.me" },
 ]
 requires-python = ">=3.12,<3.14"
 dependencies = [
