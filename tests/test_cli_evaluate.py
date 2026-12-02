@@ -2,6 +2,7 @@
 
 import pytest
 import yaml
+from murineshiftwork.logic.config.models import SUBJECT_CONFIG_SCHEMA_VERSION
 from murineshiftwork.logic.task_settings import parse_key_value_list
 
 # ---------------------------------------------------------------------------
@@ -88,7 +89,7 @@ def _base_args(tmp_path, subject, task="_test_flush_valves", **overrides):
 
 def _write_subject_yaml(tmp_path, name, **fields):
     (tmp_path / "subjects").mkdir(exist_ok=True)
-    data = {"name": name, **fields}
+    data = {"name": name, "schema_version": SUBJECT_CONFIG_SCHEMA_VERSION, **fields}
     (tmp_path / "subjects" / f"{name}.yaml").write_text(yaml.dump(data))
 
 
