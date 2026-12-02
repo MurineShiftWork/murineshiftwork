@@ -8,12 +8,10 @@ LogAgent unit tests and server tests live in msw-agent/tests/test_logagent.py.
 """
 
 import multiprocessing
-import types
 
 
 def test_task_process_starts_log_agent_when_log_url_set(monkeypatch):
     """TaskProcess creates relay_queue and starts LogAgent when log_url is set."""
-    import sys
 
     import murineshiftwork.logic.task_process as tp_mod
 
@@ -47,9 +45,7 @@ def test_task_process_starts_log_agent_when_log_url_set(monkeypatch):
         def start(self):
             pass
 
-    fake_mod = types.ModuleType("murineshiftwork.logagent.logagent")
-    fake_mod.LogAgent = FakeLogAgent
-    monkeypatch.setitem(sys.modules, "murineshiftwork.logagent.logagent", fake_mod)
+    monkeypatch.setattr("murineshiftwork.logic.trial_relay.TrialRelay", FakeLogAgent)
 
     tp = object.__new__(tp_mod.TaskProcess)
     tp._relay_queue = None
