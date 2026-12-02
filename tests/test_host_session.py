@@ -73,7 +73,9 @@ def _attach_with_mock_gui(client, gui_mock):
         "sys.modules",
         {
             "msw_open_ephys": MagicMock(),
-            "msw_open_ephys.controller": MagicMock(OEController=lambda ip: gui_mock),
+            "msw_open_ephys.controller": MagicMock(
+                OEController=lambda ip, **_: gui_mock
+            ),
         },
     ):
         return client.attach()
