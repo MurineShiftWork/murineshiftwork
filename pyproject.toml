@@ -20,7 +20,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "msw-core>=0.40.0",
+    "msw-core>=1.0.4",
     "msw-io>=1.18.2",
     "tqdm",
     "plotly>=5.0",
@@ -66,7 +66,7 @@ flir = [
     "msw-flir-bonsai>=0.8.0",
 ]
 pulsepal = [
-    "pypulsepal>=0.4.7",
+    "pypulsepal>=1.0.0",
 ]
 calibration = [
     "serial-scale-hx711>=2.1.4",
