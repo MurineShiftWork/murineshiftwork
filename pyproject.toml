@@ -21,7 +21,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "msw-core>=0.40.0",
-    "msw-io>=1.18.2",
+    "msw-io>=1.18.3",
     "tqdm",
     "plotly>=5.0",
     "pyarrow>=24.0.0",
@@ -54,16 +54,16 @@ docs = [
     "mkdocstrings[python]>=1.0.8,<2",
 ]
 tasks = [
-    "msw-tasks-core>=0.5.18",  # >=0.5.6 declares sshkeyboard; >=0.5.7 takes the scale from the device collection
+    "msw-tasks-core>=0.5.19",  # >=0.5.6 declares sshkeyboard; >=0.5.7 takes the scale from the device collection
 ]
 agent = [
     "msw-agent>=0.1.0",
 ]
 oe = [
-    "msw-open-ephys>=3.6.2",
+    "msw-open-ephys>=3.6.3",
 ]
 flir = [
-    "msw-flir-bonsai>=0.8.0",
+    "msw-flir-bonsai>=0.9.1",
 ]
 pulsepal = [
     "pypulsepal>=0.4.7",
@@ -76,7 +76,7 @@ calibration = [
 # stack ships with the task packages that plot (e.g. msw-tasks-lab[qt]). Both former
 # umbrella extras ([keyboard], [qt]) are therefore removed.
 rce = [
-    "rpi-camera-ensemble[msw]>=0.18.1",
+    "rpi-camera-ensemble[msw]>=0.27.7",
 ]
 stage = [
     "one-axis-stage>=0.3.0",
