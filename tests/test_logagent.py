@@ -95,9 +95,11 @@ def test_exit_safely_sends_none_sentinel():
     tp.exiting = False
     tp.serial_is_open = False
     tp.bpod = None
+    puts: list = []
     q = multiprocessing.Queue(maxsize=10)
+    q.put = lambda item, *a, **kw: puts.append(item)  # the queue is closed after
     tp._relay_queue = q
     tp.exit_safely()
 
     assert tp._relay_queue is None
-    assert q.get(timeout=2) is None
+    assert puts == [None]
