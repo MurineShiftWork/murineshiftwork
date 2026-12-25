@@ -12,7 +12,7 @@ pip install murineshiftwork
 |---|---|---|
 | `.[tasks]` | `msw-tasks-core` | Bundled calibration and hardware test tasks |
 | `.[qt]` | PyQt6, pyqtgraph | Online plotting panel |
-| `.[rce]` | `rpi-camera-ensemble[conductor]` | RPi camera ensemble control |
+| `.[rce]` | `msw-rce` (with `rpi-camera-ensemble[conductor]`) | RPi camera ensemble camera backend |
 | `.[oe]` | `msw-open-ephys` | Remote Open Ephys control (start/stop recording) |
 | `.[pulsepal]` | `pypulsepal` | PulsePal optogenetic stimulator |
 | `.[calibration]` | `serial-scale-hx711`, `serial-scale-bench` | Valve calibration with serial scales |
