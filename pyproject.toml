@@ -76,7 +76,7 @@ calibration = [
 # stack ships with the task packages that plot (e.g. msw-tasks-lab[qt]). Both former
 # umbrella extras ([keyboard], [qt]) are therefore removed.
 rce = [
-    "rpi-camera-ensemble[msw]>=0.27.7",
+    "msw-rce>=0.2.0",
 ]
 stage = [
     "one-axis-stage>=0.3.0",
