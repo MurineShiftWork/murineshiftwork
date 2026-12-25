@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1837,6 +1837,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#murineshiftwork.logic.task_process.TaskFailedError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TaskFailedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#murineshiftwork.logic.task_process.TaskProcess" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1933,6 +1944,39 @@
         
       </ul>
     </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#murineshiftwork.logic.task_process.mark_operator_stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mark_operator_stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#murineshiftwork.logic.task_process.operator_stopped" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        operator_stopped
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#murineshiftwork.logic.task_process.reset_operator_stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reset_operator_stop
+      
+    </span>
+  </a>
   
 </li>
         
@@ -2099,7 +2143,7 @@ labwatch_api_token: &lt;token&gt;
 
     <div class="doc doc-contents ">
 
-        <p>Return LogAgent config from machine config.</p>
+        <p>Return the trial relay config (server URL and bearer token) from machine config.</p>
 <p>Reads new-style prefixed keys first, falls back to legacy names:
   logagent_api_url   (legacy: log_url)
   logagent_api_token (legacy: log_bearer_token)</p>
@@ -2306,6 +2350,37 @@ is set.</p>
 
 
 
+<h3 id="murineshiftwork.logic.task_process.TaskFailedError" class="doc doc-heading">
+            <code>TaskFailedError</code>
+
+
+<a href="#murineshiftwork.logic.task_process.TaskFailedError" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="RuntimeError">RuntimeError</span></code></p>
+
+
+
+        <p>The task thread ended with an exception; the session is marked aborted.</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
 <h3 id="murineshiftwork.logic.task_process.TaskProcess" class="doc doc-heading">
             <code>TaskProcess</code>
 
@@ -2449,8 +2524,9 @@ the monitor itself:
     (<code>input_kwargs['trial_writer']</code>), so the framework owns the destination path and the
     on-disk format;
   - if <code>relay</code> is given (the task's flat monitor event - a different, smaller shape than
-    the stored <code>trial</code>), it is dispatched to the LogAgent relay queue best-effort (a down
-    monitor never interrupts the task).</p>
+    the stored <code>trial</code>), it is dispatched to the trial relay queue best-effort (a down
+    monitor never interrupts the task; dropped events are counted in <code>relay_drops</code> and
+    logged on the first and every <code>RELAY_DROP_LOG_EVERY</code>-th drop).</p>
 <p>A task that has not migrated never calls this, and the writer stays empty.</p>
 
 
@@ -2528,6 +2604,60 @@ while self.continue_task and trial_index &lt; max_trials:
 <div class="doc doc-object doc-function">
 
 
+<h3 id="murineshiftwork.logic.task_process.mark_operator_stop" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">mark_operator_stop</span><span class="p">()</span></code>
+
+<a href="#murineshiftwork.logic.task_process.mark_operator_stop" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Record that the operator ended this run.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="murineshiftwork.logic.task_process.operator_stopped" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">operator_stopped</span><span class="p">()</span></code>
+
+<a href="#murineshiftwork.logic.task_process.operator_stopped" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Whether the operator ended a session of this run.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="murineshiftwork.logic.task_process.reset_operator_stop" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">reset_operator_stop</span><span class="p">()</span></code>
+
+<a href="#murineshiftwork.logic.task_process.reset_operator_stop" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Forget an operator stop of an earlier run in this process.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="murineshiftwork.logic.task_process.update_session_yaml" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">update_session_yaml</span><span class="p">(</span><span class="n">session_file_path</span><span class="p">,</span> <span class="o">**</span><span class="n">sections</span><span class="p">)</span></code>
 
@@ -2538,6 +2668,8 @@ while self.continue_task and trial_index &lt; max_trials:
 
         <p>Add or update top-level sections in .msw.session.yaml.</p>
 <p>Creates the file with msw_format_version: 2 if it does not exist yet.
+The rewrite is atomic (temp file + <code>os.replace</code>): a crash mid-write leaves the previous
+file intact rather than a truncated YAML.
 Typical callers: task_objects writing task_settings or stage after init.</p>
 
 
@@ -2766,10 +2898,10 @@ config source becomes available.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
