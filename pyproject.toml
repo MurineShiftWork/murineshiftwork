@@ -21,7 +21,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "msw-core>=1.1.4",
-    "msw-io>=1.19.0",
+    "msw-io>=1.20.0",
     "tqdm",
     "plotly>=5.0",
     "pyarrow>=24.0.0",
@@ -54,7 +54,7 @@ docs = [
     "mkdocstrings[python]>=1.0.8,<2",
 ]
 tasks = [
-    "msw-tasks-core>=0.5.19",  # >=0.5.6 declares sshkeyboard; >=0.5.7 takes the scale from the device collection
+    "msw-tasks-core>=0.5.21",  # >=0.5.6 declares sshkeyboard; >=0.5.7 takes the scale from the device collection
 ]
 agent = [
     "msw-agent>=0.1.0",
